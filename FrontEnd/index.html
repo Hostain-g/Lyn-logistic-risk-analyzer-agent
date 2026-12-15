@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#3971a4">
+  <meta name="description" content="The Lean Logistics project risk workspace for municipal infrastructure.">
+  <title>Lean Logistics | Project Risk Workspace</title>
+  <link rel="stylesheet" href="css/styles.css?v=report-buttons">
+  <script src="js/history.js?v=local-analysis-wording" defer></script>
+  <script src="js/report-preview.js?v=workbook-preview" defer></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="bridge" viewBox="0 0 32 32"><path d="M3 22h26M8 9v16m16-16v16M3 16c2-1 3.6-2.5 5-5 2 4.5 4.5 7 8 7s6-2.5 8-7c1.4 2.5 3 4 5 5M12 17v5m8-5v5"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="chat" viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.3-3.3A7.5 7.5 0 1 1 20 11.5Z"/></symbol>
+    <symbol id="trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 10v6m4-6v6"/></symbol>
+    <symbol id="edit" viewBox="0 0 24 24"><path d="m14.5 5.5 4 4M4 20l4.5-1 11-11a2.8 2.8 0 0 0-4-4l-11 11L4 20Z"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="send" viewBox="0 0 24 24"><path d="M21 3 3 10.5l7.2 3.3L13.5 21 21 3Zm0 0L10.2 13.8"/></symbol>
+    <symbol id="paperclip" viewBox="0 0 24 24"><path d="m20 11-8.6 8.6a5 5 0 0 1-7.1-7.1l9.4-9.4a3.5 3.5 0 1 1 5 5l-9.5 9.5a2 2 0 0 1-2.8-2.8L15 6.2"/></symbol>
+    <symbol id="folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></symbol>
+    <symbol id="building" viewBox="0 0 24 24"><path d="M3 9l9-5 9 5M4 20h16M6 17v-5m4 5v-5m4 5v-5m4 5v-5"/></symbol>
+  </svg>
+
+  <div class="app">
+    <aside class="sidebar" aria-label="Workspace sidebar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><svg class="icon"><use href="#bridge"/></svg></span>
+        <div class="brand-name">Lean Logistics</div>
+      </div>
+
+      <button class="new-chat" id="new-chat" type="button">
+        <svg class="icon" aria-hidden="true"><use href="#plus"/></svg>
+        New chat
+      </button>
+
+      <nav class="history" aria-labelledby="history-label">
+        <h2 id="history-label">Chat history</h2>
+        <div class="history-search">
+          <svg class="icon" aria-hidden="true"><use href="#search"/></svg>
+          <input id="history-search" type="search" aria-label="Search chat history" placeholder="Search chats" autocomplete="off">
+        </div>
+        <p id="history-empty">No saved chats yet</p>
+        <p id="history-no-matches" role="status" hidden>No matching chats</p>
+        <ul id="history-list"></ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span class="footer-mark" aria-hidden="true"><svg class="icon"><use href="#building"/></svg></span>
+        <span>Municipal infrastructure</span>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div class="project-label">
+          <span class="project-mark" aria-hidden="true"><svg class="icon"><use href="#folder"/></svg></span>
+          <span>Project workspace</span>
+        </div>
+        <span class="mode" id="backend-mode" role="status">Connecting</span>
+      </header>
+
+      <div class="workspace-panels" id="workspace-panels">
+      <div class="canvas" id="canvas">
+        <div class="pattern pattern-upper" aria-hidden="true">
+          <span class="stripe stripe-one"></span>
+          <span class="stripe stripe-two"></span>
+          <span class="stripe stripe-three"></span>
+          <span class="stripe stripe-four"></span>
+        </div>
+        <div class="pattern pattern-left" aria-hidden="true">
+          <span class="stripe stripe-left-wide"></span>
+          <span class="stripe stripe-left-narrow"></span>
+        </div>
+        <div class="pattern pattern-lower" aria-hidden="true"></div>
+        <div class="pattern pattern-bottom" aria-hidden="true"></div>
+
+        <div class="chat-scroll" id="chat-scroll" role="region" aria-label="Conversation and reports" tabindex="0">
+          <section class="welcome" id="welcome" aria-labelledby="workspace-title">
+            <div class="welcome-mark" aria-hidden="true"><svg class="icon"><use href="#bridge"/></svg></div>
+            <h1 id="workspace-title">Project risk workspace</h1>
+            <p>Attach meeting minutes to this chat to analyze risks, ask questions, and generate reports.</p>
+          </section>
+
+          <section class="conversation" id="conversation" aria-labelledby="conversation-title" hidden>
+            <h1 id="conversation-title" tabindex="-1"></h1>
+            <ol id="messages" aria-label="Saved messages"></ol>
+            <p class="connection-status" id="connection-status" role="status"></p>
+          </section>
+
+          <section class="analysis-panel review-panel" id="review-panel" aria-labelledby="review-heading" hidden>
+            <div>
+              <h2 id="review-heading">Review risks</h2>
+              <p id="review-meta"></p>
+              <div class="report-file-scope" id="review-files"></div>
+            </div>
+            <button class="analysis-button" id="open-review" type="button" aria-haspopup="dialog">Open review</button>
+          </section>
+
+          <section class="analysis-panel reports-panel" id="reports-panel" aria-labelledby="reports-heading" hidden>
+            <h2 id="reports-heading">Reports ready</h2>
+            <div class="report-file-scope" id="reports-meta"></div>
+            <div class="report-links" id="report-links"></div>
+          </section>
+        </div>
+
+        <section class="draft" aria-label="Message composer">
+          <form class="draft-sheet" id="draft-form">
+            <div class="source-picker" id="source-picker-row" hidden>
+              <button class="source-toggle" id="source-toggle" type="button" aria-expanded="false" aria-controls="source-menu">
+                Sources
+                <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg>
+              </button>
+              <p class="source-current" aria-live="polite" aria-atomic="true">
+                <span>Using</span> <strong id="source-current">Latest upload</strong>
+              </p>
+              <div class="source-menu" id="source-menu" hidden>
+                <div class="source-search">
+                  <svg class="icon" aria-hidden="true"><use href="#search"/></svg>
+                  <input id="source-search" type="search" aria-label="Search sources" placeholder="Search files or upload numbers" autocomplete="off">
+                </div>
+                <div class="source-options" id="source-options" aria-label="Available sources"></div>
+                <p class="source-no-matches" id="source-no-matches" role="status" hidden>No matching files or uploads</p>
+              </div>
+            </div>
+            <textarea id="question" rows="2" aria-label="Project question" autocomplete="off" placeholder="Write your project question here…"></textarea>
+            <ul class="draft-files" id="draft-files" aria-label="Draft attachments" hidden></ul>
+            <div class="draft-actions">
+              <button class="attach-files" id="attach-files" type="button" aria-label="Attach files" title="Attach PDF or ZIP files" aria-haspopup="dialog">
+                <svg class="icon" aria-hidden="true"><use href="#paperclip"/></svg>
+              </button>
+              <button class="submit-message" id="submit-message" type="submit" aria-label="Submit message" title="Submit message" disabled>
+                <svg class="icon" aria-hidden="true"><use href="#send"/></svg>
+              </button>
+              <button class="stop-reply" id="stop-reply" type="button" title="Stop generating reply" hidden>
+                <span class="stop-mark" aria-hidden="true"></span> Stop
+              </button>
+            </div>
+          </form>
+          <input id="file-picker" type="file" accept=".pdf,.zip" multiple hidden>
+          <p id="attachment-notice" role="status"></p>
+          <p id="storage-notice" role="status" hidden>Browser storage is unavailable. New messages are available until you reload or close the page.</p>
+        </section>
+
+      </div>
+      <div class="preview-divider" id="preview-divider" role="separator" tabindex="0"
+        aria-label="Resize report preview" aria-controls="report-preview" aria-orientation="vertical"
+        aria-valuemin="34" aria-valuemax="70" aria-valuenow="50" hidden></div>
+      <aside class="report-preview" id="report-preview" aria-labelledby="preview-title" hidden>
+        <div class="preview-heading">
+          <h2 id="preview-title">Report preview</h2>
+          <button class="preview-control" id="preview-close" type="button">Close</button>
+        </div>
+        <iframe id="preview-pdf" class="preview-pdf" title="PDF report preview" hidden></iframe>
+        <div class="preview-workbook" id="preview-workbook" hidden>
+          <div class="preview-tools workbook-tools">
+            <label for="preview-sheet">Sheet</label>
+            <select id="preview-sheet"></select>
+            <button class="preview-control" id="preview-zoom-out" type="button" aria-label="Zoom out">−</button>
+            <output id="preview-zoom" aria-live="polite">100%</output>
+            <button class="preview-control" id="preview-zoom-in" type="button" aria-label="Zoom in">+</button>
+          </div>
+          <p class="preview-status" id="preview-status" role="status"></p>
+          <div class="workbook-grid" tabindex="0" aria-label="Workbook preview">
+            <table id="preview-table" aria-label="Workbook cells"></table>
+          </div>
+          <div class="preview-tools workbook-pages">
+            <button class="preview-control" id="preview-prev" type="button" disabled>Previous rows</button>
+            <span id="preview-rows" aria-live="polite"></span>
+            <button class="preview-control" id="preview-next" type="button" disabled>Next rows</button>
+          </div>
+        </div>
+      </aside>
+      </div>
+    </main>
+  </div>
+  <template id="history-item">
+    <li class="history-row">
+      <button class="history-chat" type="button">
+        <svg class="icon" aria-hidden="true"><use href="#chat"/></svg>
+        <span></span>
+      </button>
+      <button class="history-rename" type="button" title="Rename chat" aria-haspopup="dialog">
+        <svg class="icon" aria-hidden="true"><use href="#edit"/></svg>
+      </button>
+      <button class="history-delete" type="button" title="Delete chat">
+        <svg class="icon" aria-hidden="true"><use href="#trash"/></svg>
+      </button>
+    </li>
+  </template>
+  <template id="report-download">
+    <div class="report-download">
+      <span class="report-type"></span>
+      <button class="report-open" type="button"></button>
+      <a class="report-save">
+        <svg class="icon" aria-hidden="true"><use href="#download"/></svg>
+        <span>Download</span>
+      </a>
+    </div>
+  </template>
+  <dialog class="attachment-dialog" id="attachment-dialog" aria-labelledby="attachment-title">
+    <h2 id="attachment-title">Attach files</h2>
+    <div id="attachment-sources">
+      <p>Send the PDF or ZIP files you want analyzed together in one message. Each new upload replaces the active set for this chat.</p>
+      <div class="source-choices">
+        <button id="browse-computer" type="button" autofocus>My computer</button>
+        <button type="button" data-provider="onedrive">OneDrive</button>
+        <button type="button" data-provider="google">Google Drive</button>
+      </div>
+    </div>
+    <div id="cloud-source" hidden>
+      <p id="cloud-instructions"></p>
+      <div class="cloud-actions">
+        <a id="cloud-link" target="_blank" rel="noopener noreferrer"></a>
+        <button id="browse-cloud" type="button">Browse files</button>
+      </div>
+    </div>
+    <form class="attachment-actions" method="dialog">
+      <button id="back-to-sources" type="button" hidden>Back</button>
+      <button type="submit">Cancel</button>
+    </form>
+  </dialog>
+  <dialog class="chat-dialog risk-review-dialog" id="risk-review-dialog" aria-labelledby="risk-review-title" aria-describedby="risk-review-note">
+    <form id="review-form">
+      <div class="risk-review-header">
+        <h2 id="risk-review-title">Review risk findings</h2>
+        <div class="report-file-scope" id="risk-review-files"></div>
+        <p id="risk-review-note">Expand a finding to see its evidence. Pending decisions are marked unresolved in the reports.</p>
+      </div>
+      <div class="review-items" id="review-items"></div>
+      <div class="risk-review-footer">
+        <p id="review-status" role="status"></p>
+        <div class="chat-dialog-actions">
+          <button id="close-review" type="button" autofocus>Close</button>
+          <button class="primary-dialog-action" id="finish-review" type="submit">Generate PDF and Excel</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+  <dialog class="chat-dialog" id="rename-dialog" aria-labelledby="rename-title">
+    <form id="rename-form">
+      <h2 id="rename-title">Rename chat</h2>
+      <label class="rename-label" for="rename-input">Chat name</label>
+      <input class="rename-input" id="rename-input" type="text" maxlength="100" required autofocus>
+      <p class="dialog-error" id="rename-error" role="alert" hidden></p>
+      <div class="chat-dialog-actions">
+        <button id="rename-cancel" type="button">Cancel</button>
+        <button class="primary-dialog-action" type="submit">Save</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog class="chat-dialog" id="delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-description">
+    <form method="dialog" id="delete-form">
+      <h2 id="delete-title">Delete this chat?</h2>
+      <p id="delete-description"></p>
+      <p class="dialog-error" id="delete-error" role="alert" hidden>Couldn’t delete this chat from browser storage.</p>
+      <div class="chat-dialog-actions">
+        <button value="cancel" autofocus>Cancel</button>
+        <button class="delete-confirm" value="delete">Delete chat</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

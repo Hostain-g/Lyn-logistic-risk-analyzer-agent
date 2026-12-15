@@ -1,0 +1,11 @@
+/.venv/
+/BackEnd/.openai-key.dpapi
+/BackEnd/risk_workspace/
+/Tesseract/
+/FrontEnd/dist/
+node_modules/
+.vercel/
+.env
+.env.*
+__pycache__/
+*.py[cod]
