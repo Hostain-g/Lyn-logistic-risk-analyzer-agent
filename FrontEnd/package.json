@@ -1,0 +1,11 @@
+{
+  "name": "lean-logistics-frontend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "@vercel/config": "0.15.2"
+  }
+}
